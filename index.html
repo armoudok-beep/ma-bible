@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Bible du matin</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<meta name="theme-color" content="#8a5a1f">
+<style>
+:root{--bg:#fdf6e9;--fg:#2b2118;--card:#fff;--accent:#8a5a1f}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1712;--fg:#f3eadb;--card:#2a231c;--accent:#e0ae6a}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,serif;text-align:center}
+main{max-width:30rem;margin:auto;padding:2rem 1.2rem}
+h1{color:var(--accent);font-size:1.7rem}
+h2{color:var(--accent);font-size:1.2rem}
+#carte{background:var(--card);border-radius:16px;padding:1.5rem;font-size:1.35rem;line-height:1.6}
+#ref{color:var(--accent);font-size:1rem}
+#exh,#plan{font-size:1.15rem;line-height:1.6}
+button{font-size:1.1rem;padding:.7rem 1.4rem;border:0;border-radius:10px;background:var(--accent);color:var(--bg);margin-bottom:1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Ma Bible du matin</h1>
+<p id="date"></p>
+<p id="priere">Prends un instant pour prier et demander au Saint-Esprit de te conduire.</p>
+<button id="recevoir">Recevoir mon verset</button>
+<div id="carte"><p id="verset">Ton verset t'attend.</p><p id="ref"></p></div>
+<h2>Exhortation</h2>
+<p id="exh"></p>
+<h2>Lecture du jour (la Bible en un an)</h2>
+<p id="plan"></p>
+<p><small>Louis Segond 1910</small></p>
+</main>
+<script>
+const v=[
+["L'Éternel est mon berger: je ne manquerai de rien.","Psaume 23:1","David ne dit pas « un berger », il dit « mon berger ». Lui qui a gardé des brebis savait qu'une brebis ne connaît ni le chemin ni le danger : elle connaît son berger. Ce matin, tu n'as pas besoin de tout voir d'avance. Qu'est-ce qui te fait craindre de manquer ? Nomme-le devant Dieu et laisse-le te conduire."],
+["C'est ici la journée que l'Éternel a faite: Qu'elle soit pour nous un sujet d'allégresse et de joie!","Psaume 118:24","Le psaume ne parle pas seulement des beaux jours. Peu avant, il parle de détresse et d'ennemis. La joie dont il est question naît de ce que Dieu a fait, même après le combat. Tu t'es réveillé : ce jour t'est confié. Avant de te plaindre de ce qui manque, remercie pour une chose précise."],
+["Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier.","Psaume 119:105","Une lampe à tes pieds n'éclaire pas toute la route. Elle montre le prochain pas. Peut-être voudrais-tu connaître toute l'année qui vient, et Dieu t'offre la lumière pour aujourd'hui. Quel est le pas que tu sais déjà devoir faire ? Fais-le, et la lumière avancera avec toi."],
+["Confie-toi en l'Éternel de tout ton coeur, Et ne t'appuie pas sur ta sagesse;","Proverbes 3:5","De tout ton coeur : pas seulement la partie qui est d'accord. Il y a des situations que tu as retournées cent fois sans trouver de sortie. Dieu ne te demande pas d'arrêter de réfléchir, mais de ne plus porter tout le poids sur ta seule compréhension. Dis-lui : « Je ne comprends pas, mais je m'appuie sur toi. »"],
+["Recommande à l'Éternel tes oeuvres, Et tes projets réussiront.","Proverbes 16:3","Recommander ses oeuvres, c'est les remettre entre les mains de Dieu avant même d'en voir le résultat. Prends ton projet le plus cher et prie dessus, en acceptant qu'il le corrige. Ce qui est remis à Dieu se travaille avec ardeur, mais sans angoisse."],
+["Je puis tout par celui qui me fortifie.","Philippiens 4:13","Paul écrit ces mots en prison. Il vient de dire qu'il a appris à vivre dans l'abondance comme dans la disette. Sa force n'est pas de tout obtenir, c'est de rester debout en toutes circonstances grâce au Christ. Là où tu te sens au bout, ne fais pas semblant d'être fort : demande sa force."],
+["Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus.","Matthieu 6:33","Jésus parle à des gens inquiets pour le manger et le vêtement. Il leur montre les oiseaux et les lis, puis il renverse l'ordre : Dieu d'abord, le reste ensuite. Qu'est-ce qui a pris la première place dans ton coeur ce matin ? L'argent, un dossier, la peur du lendemain ? Ton Père sait ce dont tu as besoin. Donne-lui ta première pensée et ta première décision."],
+["Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.","Matthieu 11:28","Jésus n'attend pas que tu ailles mieux pour venir. Il appelle justement ceux qui sont fatigués et chargés. Il y a peut-être une lassitude que personne ne voit derrière ton sourire. Ce repos commence quand tu viens à lui tel que tu es. Reste une minute en silence et dépose ce qui pèse."],
+["Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.","Jean 3:16","Dieu n'a pas aimé de loin : il a donné. Remplace un instant « le monde » par ton prénom. Tu n'as pas à mériter cet amour avant de le recevoir. Et parce que tu es aimé ainsi, regarde aujourd'hui autrement celui qui t'agace ou que tu évites."],
+["Déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous.","1 Pierre 5:7","Se décharger, ce n'est pas seulement parler de son souci, c'est le lâcher. Souvent nous le déposons dans la prière, puis nous le reprenons en nous relevant. La raison de le laisser est dite dans le verset : il prend soin de toi. Toi, personnellement. Quel souci vas-tu lui laisser ce matin ?"]
+];
+const $=id=>document.getElementById(id);
+const d=new Date();
+$("date").textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const cle="verset-"+d.toDateString();
+function montrer(k){
+  $("verset").textContent=v[k][0];
+  $("ref").textContent=v[k][1];
+  $("exh").textContent=v[k][2];
+  $("recevoir").hidden=true;
+  $("priere").hidden=true;
+}
+$("recevoir").onclick=()=>{
+  const k=Math.floor(Math.random()*v.length);
+  try{localStorage.setItem(cle,k)}catch(e){}
+  montrer(k);
+};
+try{const s=localStorage.getItem(cle);if(s!==null&&v[+s])montrer(+s)}catch(e){}
+
+const livres="Genèse:50,Exode:40,Lévitique:27,Nombres:36,Deutéronome:34,Josué:24,Juges:21,Ruth:4,1 Samuel:31,2 Samuel:24,1 Rois:22,2 Rois:25,1 Chroniques:29,2 Chroniques:36,Esdras:10,Néhémie:13,Esther:10,Job:42,Psaumes:150,Proverbes:31,Ecclésiaste:12,Cantique:8,Ésaïe:66,Jérémie:52,Lamentations:5,Ézéchiel:48,Daniel:12,Osée:14,Joël:3,Amos:9,Abdias:1,Jonas:4,Michée:7,Nahum:3,Habacuc:3,Sophonie:3,Aggée:2,Zacharie:14,Malachie:4,Matthieu:28,Marc:16,Luc:24,Jean:21,Actes:28,Romains:16,1 Corinthiens:16,2 Corinthiens:13,Galates:6,Éphésiens:6,Philippiens:4,Colossiens:4,1 Thessaloniciens:5,2 Thessaloniciens:3,1 Timothée:6,2 Timothée:4,Tite:3,Philémon:1,Hébreux:13,Jacques:5,1 Pierre:5,2 Pierre:3,1 Jean:5,2 Jean:1,3 Jean:1,Jude:1,Apocalypse:22";
+const chap=[];
+livres.split(",").forEach(l=>{const [nom,n]=l.split(":");for(let c=1;c<=+n;c++)chap.push([nom,c]);});
+const an=d.getFullYear();
+const jour=(Date.UTC(an,d.getMonth(),d.getDate())-Date.UTC(an,0,1))/864e5;
+const total=(Date.UTC(an+1,0,1)-Date.UTC(an,0,1))/864e5;
+const lot={};
+chap.slice(Math.floor(jour*chap.length/total),Math.floor((jour+1)*chap.length/total)).forEach(([nom,c])=>(lot[nom]=lot[nom]||[]).push(c));
+$("plan").textContent=Object.entries(lot).map(([nom,c])=>nom+" "+(c.length>1?c[0]+" à "+c[c.length-1]:c[0])).join(" ; ");
+</script>
+</body>
+</html>
